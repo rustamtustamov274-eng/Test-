@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimyo</title>
+<style>
+:root{--bg:#ffffff;--bg2:#f4f6fb;--card:#ffffff;--tx:#14182b;--mut:#5b6380;--ac:#6d3df5;--ac2:#18b6e8;--bd:#e3e7f3;--sh:0 8px 30px rgba(40,50,110,.10)}
+body.dark{--bg:#0b0e1a;--bg2:#121730;--card:#161c38;--tx:#eef1ff;--mut:#9aa3c7;--ac:#9b7bff;--ac2:#38d0ff;--bd:#252d57;--sh:0 8px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);transition:.3s}
+body:not(.dark){background:radial-gradient(1200px 600px at 10% -10%,#efe9ff 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#e3f6ff 0,transparent 55%),#fff}
+header{padding:28px 18px 10px;text-align:center}
+h1{margin:0;font-size:clamp(38px,8vw,72px);letter-spacing:2px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:6px 0 0}
+.creators{margin:14px auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.creators span{background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);border-radius:999px;padding:7px 14px;font-size:14px}
+.bar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:16px 10px}
+select,button,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 13px}
+button{cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-1px);border-color:var(--ac)}
+.primary{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0;font-weight:600}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 10px;position:sticky;top:0;z-index:5;background:var(--bg);padding-block:8px;border-bottom:1px solid var(--bd)}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:1250px;margin:auto;padding:18px 12px 60px}
+section{display:none}section.on{display:block;animation:f .4s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+h2{margin:6px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);padding:16px}
+.tw{overflow:auto;padding-bottom:8px}
+#pt{display:grid;grid-template-columns:repeat(18,minmax(54px,1fr));gap:4px;min-width:1050px}
+.el{border-radius:9px;padding:3px 2px;text-align:center;cursor:pointer;color:#111;transition:.15s;line-height:1.1;border:1px solid rgba(0,0,0,.08)}
+.el:hover{transform:scale(1.18);z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.el small{display:block;font-size:10px;text-align:left;padding-left:4px;opacity:.7}
+.el b{font-size:18px;display:block}.el i{font-size:9px;font-style:normal;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px}
+.legend span{padding:4px 10px;border-radius:99px;color:#111}
+.c-alkali{background:#ff9d9d}.c-earth{background:#ffd08a}.c-trans{background:#ffe98a}.c-post{background:#bfe9b0}.c-metalloid{background:#a8e6cf}.c-nonmetal{background:#8fd3ff}.c-halogen{background:#c3b1ff}.c-noble{background:#f0a8ff}.c-lan{background:#ffb8d9}.c-act{background:#ff9fc0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+canvas{width:100%;max-width:100%;border-radius:16px;background:var(--bg2);touch-action:none}
+.mols{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mols button{padding:6px 10px;font-size:14px}.mols button.on{background:var(--ac);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:12px}
+.fact{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);font-size:15px;line-height:1.5}
+.fact b{color:var(--ac)}
+.q{margin-bottom:14px}.q label{display:block;padding:6px 10px;border-radius:10px;cursor:pointer}.q label:hover{background:var(--bg2)}
+.ok{color:#14a44d}.no{color:#e0344b}
+#res{font-size:22px;font-weight:700;margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(5,8,25,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal.on{display:flex}.box{max-width:760px;width:100%;max-height:92vh;overflow:auto}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vids a{display:block;text-decoration:none;color:var(--tx);padding:18px;border-radius:14px;border:1px solid var(--bd);background:var(--card);box-shadow:var(--sh)}
+.vids a:hover{border-color:var(--ac)}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kimyo</h1>
+  <p class="sub">Elementlar, molekulalar va reaksiyalar olami</p>
+  <div class="creators"><span>1. Rustamov Bo‘rixon</span><span>2. Oqilov Qosim</span><span>3. Raximxojayev Ubaydulla</span></div>
+  <div class="bar">
+    <select id="lang"></select>
+    <button id="theme">🌙 / ☀️</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main>
+<section id="s0" class="on">
+  <h2 data-t="0"></h2>
+  <div class="card tw"><div id="pt"></div></div>
+  <div class="legend" id="legend"></div>
+</section>
+<section id="s1">
+  <h2 data-t="1"></h2>
+  <div class="grid2"><div class="card"><div class="mols" id="mols"></div><div id="minfo"></div></div>
+  <div class="card"><canvas id="mc" width="560" height="460"></canvas><p class="sub">Sichqoncha yoki barmoq bilan aylantiring.</p></div></div>
+</section>
+<section id="s2">
+  <h2 data-t="2"></h2>
+  <div class="bar" style="justify-content:flex-start"><input id="fq" placeholder="Qidirish..."><button id="fr" class="primary">🎲 Tasodifiy fakt</button></div>
+  <div class="facts" id="facts"></div>
+</section>
+<section id="s3">
+  <h2 data-t="3"></h2>
+  <div class="card">
+    <div class="bar"><select id="la"></select><b style="font-size:28px">+</b><select id="lb"></select><button class="primary" id="go">⚗️ Qo‘shish</button></div>
+    <canvas id="lc" width="760" height="380"></canvas>
+    <div id="lres" style="font-size:20px;font-weight:700;text-align:center;margin-top:10px"></div>
+  </div>
+</section>
+<section id="s4">
+  <h2 data-t="4"></h2>
+  <div class="card" id="quiz"></div>
+</section>
+<section id="s5">
+  <h2 data-t="5"></h2>
+  <div class="vids" id="vids"></div>
+</section>
+</main>
+<footer>© Kimyo — Rustamov Bo‘rixon, Oqilov Qosim, Raximxojayev Ubaydulla</footer>
+
+<div class="modal" id="modal"><div class="card box">
+  <div class="grid2"><canvas id="ac" width="300" height="300"></canvas><div id="einfo"></div></div>
+  <div class="bar"><button class="primary" id="addlab">+ Laboratoriyaga</button><button id="close">Yopish</button></div>
+</div></div>
+
+<script>
+/* ---------- TIL ---------- */
+const LANGS={uz:["O‘zbek tili","Jadval","Molekulalar","Faktlar","Laboratoriya","Test","Videolar"],
+en:["English","Table","Molecules","Facts","Lab","Quiz","Videos"],
+ru:["Русский","Таблица","Молекулы","Факты","Лаборатория","Тест","Видео"],
+tr:["Türkçe","Tablo","Moleküller","Gerçekler","Laboratuvar","Test","Videolar"],
+de:["Deutsch","Tabelle","Moleküle","Fakten","Labor","Quiz","Videos"],
+fr:["Français","Tableau","Molécules","Faits","Laboratoire","Quiz","Vidéos"],
+es:["Español","Tabla","Moléculas","Datos","Laboratorio","Quiz","Vídeos"],
+ar:["العربية","الجدول","الجزيئات","حقائق","المختبر","اختبار","فيديو"],
+zh:["中文","周期表","分子","趣闻","实验室","测验","视频"],
+ja:["日本語","周期表","分子","豆知識","実験室","クイズ","動画"],
+ko:["한국어","주기율표","분자","상식","실험실","퀴즈","영상"],
+hi:["हिन्दी","तालिका","अणु","तथ्य","प्रयोगशाला","क्विज़","वीडियो"],
+fa:["فارسی","جدول","مولکول‌ها","حقایق","آزمایشگاه","آزمون","ویدیو"],
+kk:["Қазақша","Кесте","Молекулалар","Фактілер","Зертхана","Тест","Бейне"],
+ky:["Кыргызча","Таблица","Молекулалар","Фактылар","Лаборатория","Тест","Видео"],
+tg:["Тоҷикӣ","Ҷадвал","Молекулаҳо","Далелҳо","Озмоишгоҳ","Тест","Видео"],
+az:["Azərbaycanca","Cədvəl","Molekullar","Faktlar","Laboratoriya","Test","Videolar"],
+it:["Italiano","Tabella","Molecole","Curiosità","Laboratorio","Quiz","Video"],
+pt:["Português","Tabela","Moléculas","Curiosidades","Laboratório","Quiz","Vídeos"],
+pl:["Polski","Tabela","Cząsteczki","Ciekawostki","Laboratorium","Quiz","Filmy"],
+uk:["Українська","Таблиця","Молекули","Факти","Лабораторія","Тест","Відео"]};
+const $=s=>document.querySelector(s);
+const langSel=$("#lang");
+Object.keys(LANGS).forEach(k=>langSel.add(new Option(LANGS[k][0],k)));
+function setLang(k){
+  const t=LANGS[k]||LANGS.uz;
+  document.documentElement.lang=k;document.documentElement.dir=(k=="ar"||k=="fa")?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[+e.dataset.t+1]);
+  document.querySelectorAll("#nav button").forEach((b,i)=>b.textContent=t[i+1]);
+  try{localStorage.setItem("lang",k)}catch(e){}
+}
+langSel.onchange=()=>setLang(langSel.value);
+
+/* ---------- MAVZU ---------- */
+function theme(d){document.body.classList.toggle("dark",d);try{localStorage.setItem("dark",d?1:0)}catch(e){}}
+$("#theme").onclick=()=>theme(!document.body.classList.contains("dark"));
+
+/* ---------- NAV ---------- */
+const nav=$("#nav");
+for(let i=0;i<6;i++){const b=document.createElement("button");b.onclick=()=>{
+  document.querySelectorAll("section").forEach((s,j)=>s.classList.toggle("on",j==i));
+  nav.querySelectorAll("button").forEach((x,j)=>x.classList.toggle("on",j==i));};nav.appendChild(b)}
+nav.firstChild.classList.add("on");
+
+/* ---------- ELEMENTLAR ---------- */
+const RAW=`H Vodorod 1.008,He Geliy 4.003,Li Litiy 6.94,Be Berilliy 9.012,B Bor 10.81,C Uglerod 12.011,N Azot 14.007,O Kislorod 15.999,F Ftor 18.998,Ne Neon 20.180,Na Natriy 22.990,Mg Magniy 24.305,Al Alyuminiy 26.982,Si Kremniy 28.085,P Fosfor 30.974,S Oltingugurt 32.06,Cl Xlor 35.45,Ar Argon 39.948,K Kaliy 39.098,Ca Kalsiy 40.078,Sc Skandiy 44.956,Ti Titan 47.867,V Vanadiy 50.942,Cr Xrom 51.996,Mn Marganes 54.938,Fe Temir 55.845,Co Kobalt 58.933,Ni Nikel 58.693,Cu Mis 63.546,Zn Rux 65.38,Ga Galliy 69.723,Ge Germaniy 72.630,As Mishyak 74.922,Se Selen 78.971,Br Brom 79.904,Kr Kripton 83.798,Rb Rubidiy 85.468,Sr Stronsiy 87.62,Y Ittriy 88.906,Zr Sirkoniy 91.224,Nb Niobiy 92.906,Mo Molibden 95.95,Tc Texnetsiy 98,Ru Ruteniy 101.07,Rh Rodiy 102.906,Pd Palladiy 106.42,Ag Kumush 107.868,Cd Kadmiy 112.414,In Indiy 114.818,Sn Qalay 118.710,Sb Surma 121.760,Te Tellur 127.60,I Yod 126.904,Xe Ksenon 131.293,Cs Seziy 132.905,Ba Bariy 137.327,La Lantan 138.905,Ce Seriy 140.116,Pr Prazeodim 140.908,Nd Neodim 144.242,Pm Prometiy 145,Sm Samariy 150.36,Eu Yevropiy 151.964,Gd Gadoliniy 157.25,Tb Terbiy 158.925,Dy Disproziy 162.500,Ho Golmiy 164.930,Er Erbiy 167.259,Tm Tuliy 168.934,Yb Itterbiy 173.045,Lu Lutetsiy 174.967,Hf Gafniy 178.49,Ta Tantal 180.948,W Volfram 183.84,Re Reniy 186.207,Os Osmiy 190.23,Ir Iridiy 192.217,Pt Platina 195.084,Au Oltin 196.967,Hg Simob 200.592,Tl Talliy 204.38,Pb Qo‘rg‘oshin 207.2,Bi Vismut 208.980,Po Poloniy 209,At Astat 210,Rn Radon 222,Fr Fransiy 223,Ra Radiy 226,Ac Aktiniy 227,Th Toriy 232.038,Pa Protaktiniy 231.036,U Uran 238.029,Np Neptuniy 237,Pu Plutoniy 244,Am Amerisiy 243,Cm Kuriy 247,Bk Berkliy 247,Cf Kaliforniy 251,Es Eynshteyniy 252,Fm Fermiy 257,Md Mendeleviy 258,No Nobeliy 259,Lr Lourensiy 266,Rf Rezerfordiy 267,Db Dubniy 268,Sg Siborgiy 269,Bh Boriy 270,Hs Xassiy 277,Mt Meytneriy 278,Ds Darmshtadtiy 281,Rg Rentgeniy 282,Cn Kopernitsiy 285,Nh Nixoniy 286,Fl Flerovium 289,Mc Moskoviy 290,Lv Livermoriy 293,Ts Tennessin 294,Og Oganesson 294`;
+const CATN={alkali:"Ishqoriy metall",earth:"Ishqoriy-yer metall",trans:"O‘tish metali",post:"O‘tishdan keyingi metall",metalloid:"Yarimmetall",nonmetal:"Nometall",halogen:"Galogen",noble:"Inert gaz",lan:"Lantanoid",act:"Aktinoid"};
+function cat(z){const i=a=>a.includes(z);
+ if(i([3,11,19,37,55,87]))return"alkali";if(i([4,12,20,38,56,88]))return"earth";
+ if(i([9,17,35,53,85,117]))return"halogen";if(i([2,10,18,36,54,86,118]))return"noble";
+ if(i([1,6,7,8,15,16,34]))return"nonmetal";if(i([5,14,32,33,51,52]))return"metalloid";
+ if(z>=57&&z<=71)return"lan";if(z>=89&&z<=103)return"act";
+ if(i([13,31,49,50,81,82,83,84,113,114,115,116]))return"post";return"trans"}
+function pos(z){
+ if(z==1)return[1,1];if(z==2)return[1,18];
+ if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];
+ if(z<=12)return[3,z-10];if(z<=18)return[3,z];
+ if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+ if(z<=56)return[6,z-54];if(z<=70)return[9,z-54];
+ if(z<=86)return[6,z-68];
+ if(z<=88)return[7,z-86];if(z<=102)return[10,z-86];
+ return[7,z-100]}
+const ORD=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]];
+function conf(z){let r=z,sh=[0,0,0,0,0,0,0],s="";
+ for(const[n,l]of ORD){if(r<=0)break;const c=Math.min(r,2*(2*l+1));sh[n-1]+=c;r-=c;s+=n+"spdf"[l]+c+" "}
+ return{sh:sh.filter(x=>x),s:s.trim()}}
+const EL=RAW.split(",").map((s,i)=>{const[sym,name,m]=s.split(" ");const z=i+1;return{z,sym,name,m,c:cat(z),p:pos(z),cf:conf(z)}});
+const pt=$("#pt");
+EL.forEach(e=>{const d=document.createElement("div");d.className="el c-"+e.c;
+ d.style.gridRow=e.p[0]>=9?e.p[0]+1:e.p[0];d.style.gridColumn=e.p[1];
+ d.innerHTML=`<small>${e.z}</small><b>${e.sym}</b><i>${e.name}</i>`;d.onclick=()=>openEl(e);pt.appendChild(d)});
+const sp=document.createElement("div");sp.style.gridRow=9;sp.style.gridColumn="1/19";sp.style.height="8px";pt.appendChild(sp);
+$("#legend").innerHTML=Object.keys(CATN).map(k=>`<span class="c-${k}">${CATN[k]}</span>`).join("");
+
+/* ---------- ELEMENT OYNASI + 3D BOR ATOMI ---------- */
+let cur=null,atomRAF;
+function openEl(e){cur=e;$("#modal").classList.add("on");
+ const g=e.p[0]>=9?"f-blok":e.p[1];
+ $("#einfo").innerHTML=`<h2 style="margin:0">${e.name} <small>(${e.sym})</small></h2>
+ <p><b>Tartib raqami:</b> ${e.z}<br><b>Atom massasi:</b> ${e.m}<br><b>Guruh turi:</b> ${CATN[e.c]}<br><b>Davr:</b> ${e.p[0]>=9?(e.p[0]-3):e.p[0]} &nbsp; <b>Guruh:</b> ${g}<br><b>Protonlar/elektronlar:</b> ${e.z}<br><b>Qobiqlar:</b> ${e.cf.sh.join(", ")}<br><b>Elektron konfiguratsiya (taxminiy):</b><br>${e.cf.s}</p>
+ <p class="sub">${autoFact(e)}</p>`;
+ cancelAnimationFrame(atomRAF);drawAtom(e)}
+$("#close").onclick=()=>{$("#modal").classList.remove("on");cancelAnimationFrame(atomRAF)};
+$("#modal").onclick=ev=>{if(ev.target.id=="modal")$("#close").onclick()};
+function drawAtom(e){const cv=$("#ac"),x=cv.getContext("2d");let t=0;
+ (function f(){t+=.02;x.clearRect(0,0,300,300);
+  const dark=document.body.classList.contains("dark");
+  const ng=x.createRadialGradient(150,150,2,150,150,16);ng.addColorStop(0,"#ffd27a");ng.addColorStop(1,"#ff6a3d");
+  const items=[];
+  e.cf.sh.forEach((n,i)=>{const r=24+i*17,tilt=.9+i*.35,rot=t*(0.6+0.1*i)+i;
+   x.strokeStyle=dark?"rgba(160,170,255,.35)":"rgba(80,60,200,.3)";x.beginPath();
+   for(let a=0;a<=6.3;a+=.1){const p=pr(r*Math.cos(a),r*Math.sin(a),0,tilt,rot);a?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}x.stroke();
+   for(let k=0;k<n;k++){const a=t*(2.2-i*.2)+k*6.283/n;const p=pr(r*Math.cos(a),r*Math.sin(a),0,tilt,rot);items.push(p)}});
+  items.sort((a,b)=>a[2]-b[2]);
+  x.fillStyle=ng;x.beginPath();x.arc(150,150,14,0,7);x.fill();
+  items.forEach(p=>{x.fillStyle="#18b6e8";x.beginPath();x.arc(p[0],p[1],3+p[2]/60,0,7);x.fill()});
+  atomRAF=requestAnimationFrame(f)})();
+ function pr(a,b,c,tilt,rot){let y=b*Math.cos(tilt)-c*Math.sin(tilt),z=b*Math.sin(tilt)+c*Math.cos(tilt);
+  let X=a*Math.cos(rot)+z*Math.sin(rot),Z=-a*Math.sin(rot)+z*Math.cos(rot);return[150+X,150+y,Z]}}
+
+/* ---------- MOLEKULALAR ---------- */
+const CPK={H:["#f2f2f2",11],C:["#444",19],N:["#3050f8",18],O:["#ff2a2a",18],F:["#7fdc3e",16],Cl:["#1fc01f",21],S:["#e8d020",21],P:["#ff8000",21],B:["#ffb5b5",17],Na:["#ab5cf2",25],Si:["#c8a070",21]};
+const GN={di:"chiziqli (ikki atomli)",bent:"burchakli",lin:"chiziqli",pyr:"uchburchakli piramida",tri:"tekis uchburchak",tet:"tetraedr",tbp:"trigonal bipiramida",oct:"oktaedr",ring:"olti a’zoli halqa"};
+const MOL=[["Vodorod","H₂","di","H","H",1,1],["Kislorod","O₂","di","O","O",1,2],["Azot","N₂","di","N","N",1,3],["Xlor","Cl₂","di","Cl","Cl",1,1],["Ftor","F₂","di","F","F",1,1],["Vodorod xlorid","HCl","di","Cl","H",1,1],["Vodorod ftorid","HF","di","F","H",1,1],["Is gazi","CO","di","C","O",1,3],["Osh tuzi","NaCl","di","Na","Cl",1,1],
+["Suv","H₂O","bent","O","H",2,1],["Vodorod sulfid","H₂S","bent","S","H",2,1],["Ozon","O₃","bent","O","O",2,1.5],["Oltingugurt(IV)-oksid","SO₂","bent","S","O",2,2],["Azot(IV)-oksid","NO₂","bent","N","O",2,1.5],["Karbonat angidrid","CO₂","lin","C","O",2,2],
+["Ammiak","NH₃","pyr","N","H",3,1],["Fosfin","PH₃","pyr","P","H",3,1],["Bor triftorid","BF₃","tri","B","F",3,1],["Oltingugurt(VI)-oksid","SO₃","tri","S","O",3,2],
+["Metan","CH₄","tet","C","H",4,1],["Uglerod tetraxlorid","CCl₄","tet","C","Cl",4,1],["Silan","SiH₄","tet","Si","H",4,1],["Fosfor pentaxlorid","PCl₅","tbp","P","Cl",5,1],["Oltingugurt geksaftorid","SF₆","oct","S","F",6,1],["Benzol","C₆H₆","ring","C","H",6,1.5]];
+function dirs(g,n,o){const r=Math.PI/180,T=[];
+ if(g=="di")return[[1,0,0]];if(g=="lin")return[[-1,0,0],[1,0,0]];
+ if(g=="bent"){const a=(o==1?52:60)*r;return[[Math.sin(a),-Math.cos(a),0],[-Math.sin(a),-Math.cos(a),0]]}
+ if(g=="pyr"){for(let k=0;k<3;k++){const p=k*2.094;T.push([.94*Math.cos(p),-.33,.94*Math.sin(p)])}return T}
+ if(g=="tri"){for(let k=0;k<3;k++){const p=k*2.094;T.push([Math.cos(p),0,Math.sin(p)])}return T}
+ if(g=="tet")return[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(c=>c/1.732));
+ if(g=="tbp"){T.push([0,1,0],[0,-1,0]);for(let k=0;k<3;k++){const p=k*2.094;T.push([Math.cos(p),0,Math.sin(p)])}return T}
+ if(g=="oct")return[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]}
+let atoms=[],bonds=[],ax=.4,ay=.6,drag=false,mi=0;
+function build(m){const[,,g,c,l,n,o]=m;atoms=[];bonds=[];const L=80;
+ if(g=="ring"){for(let k=0;k<6;k++){const a=k*Math.PI/3;atoms.push({s:"C",p:[L*Math.cos(a),0,L*Math.sin(a)]});}
+  for(let k=0;k<6;k++){const a=k*Math.PI/3;atoms.push({s:"H",p:[1.75*L*Math.cos(a),0,1.75*L*Math.sin(a)]});bonds.push([k,k+6,1]);bonds.push([k,(k+1)%6,k%2?1:2])}return}
+ atoms.push({s:c,p:[0,0,0]});
+ dirs(g,n,o).forEach((d,i)=>{atoms.push({s:l,p:d.map(v=>v*L)});bonds.push([0,i+1,o])});
+ if(g=="di"){atoms[1].p[0]=L;const cx=L/2;atoms.forEach(a=>a.p[0]-=cx)}}
+function selMol(i){mi=i;build(MOL[i]);const m=MOL[i];
+ document.querySelectorAll("#mols button").forEach((b,j)=>b.classList.toggle("on",j==i));
+ $("#minfo").innerHTML=`<h2 style="margin:4px 0">${m[0]} — ${m[1]}</h2><p><b>Shakli:</b> ${GN[m[2]]}<br><b>Atomlar soni:</b> ${atoms.length}<br><b>Bog‘lanish:</b> ${m[6]==1?"oddiy":m[6]==2?"qo‘sh":m[6]==3?"uch karrali":"rezonans (oraliq)"}</p>`}
+MOL.forEach((m,i)=>{const b=document.createElement("button");b.textContent=m[1];b.title=m[0];b.onclick=()=>selMol(i);$("#mols").appendChild(b)});
+const mc=$("#mc"),mx=mc.getContext("2d");let lx,ly;
+mc.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;mc.setPointerCapture(e.pointerId)};
+mc.onpointerup=()=>drag=false;
+mc.onpointermove=e=>{if(!drag)return;ay+=(e.clientX-lx)*.01;ax+=(e.clientY-ly)*.01;lx=e.clientX;ly=e.clientY};
+function proj(p){let[x,y,z]=p;let X=x*Math.cos(ay)+z*Math.sin(ay),Z=-x*Math.sin(ay)+z*Math.cos(ay);
+ let Y=y*Math.cos(ax)-Z*Math.sin(ax);Z=y*Math.sin(ax)+Z*Math.cos(ax);const f=500/(500-Z);return[280+X*f*1.2,230+Y*f*1.2,Z,f]}
+(function loop(){if(!drag)ay+=.012;mx.clearRect(0,0,560,460);
+ const P=atoms.map(a=>proj(a.p));const dark=document.body.classList.contains("dark");
+ bonds.forEach(([a,b,o])=>{const A=P[a],B=P[b],dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy)||1,nx=-dy/d*4,ny=dx/d*4,n=Math.ceil(o);
+  for(let k=0;k<n;k++){const off=k-(n-1)/2;mx.strokeStyle=dark?"#aab":"#889";mx.lineWidth=4;mx.setLineDash(o==1.5&&k==1?[6,6]:[]);
+   mx.beginPath();mx.moveTo(A[0]+nx*off,A[1]+ny*off);mx.lineTo(B[0]+nx*off,B[1]+ny*off);mx.stroke()}});mx.setLineDash([]);
+ atoms.map((a,i)=>({a,p:P[i]})).sort((u,v)=>u.p[2]-v.p[2]).forEach(({a,p})=>{
+  const[c,r]=CPK[a.s]||["#999",18],R=r*p[3]*1.15,g=mx.createRadialGradient(p[0]-R*.35,p[1]-R*.35,R*.1,p[0],p[1],R);
+  g.addColorStop(0,"#fff");g.addColorStop(.25,c);g.addColorStop(1,"#0006");
+  mx.fillStyle=g;mx.beginPath();mx.arc(p[0],p[1],R,0,7);mx.fill();
+  mx.fillStyle=a.s=="C"?"#fff":"#111";mx.font="bold "+(R*.7)+"px sans-serif";mx.textAlign="center";mx.textBaseline="middle";mx.fillText(a.s,p[0],p[1])});
+ requestAnimationFrame(loop)})();
+selMol(9);
+
+/* ---------- FAKTLAR ---------- */
+const FACTS=[
+["Suv va inson","Katta yoshli odam tanasining taxminan 60 foizi suvdan iborat. Suv hujayralarda barcha kimyoviy reaksiyalar o‘tadigan muhit hisoblanadi, shuning uchun suvsiz hayot mumkin emas."],
+["Olmos va grafit","Olmos ham, qalamdagi grafit ham sof uglerodning o‘zi. Farq atomlarning joylashuvida: olmosda har bir atom to‘rtta qo‘shnisi bilan mustahkam bog‘langan, grafitda esa qatlamlar bir-biri ustida sirpanadi."],
+["Oltinning cho‘ziluvchanligi","Bir gramm oltinni urib, taxminan bir kvadrat metr yupqa varaqqa aylantirish mumkin. Oltin havoda oksidlanmaydi, shuning uchun ming yillar o‘tsa ham yaltirashini yo‘qotmaydi."],
+["Suyuq elementlar","Oddiy xona haroratida faqat ikkita element suyuq holatda bo‘ladi: simob (metall) va brom (nometall). Galliy esa 29,8 °C da eriydi, ya’ni kaftda erib ketadi."],
+["Geliy Quyoshda topilgan","Geliy 1868-yilda Quyosh spektridan kashf etilgan, Yerda esa faqat 1895-yilda topilgan. Nomi yunoncha 'helios' (Quyosh) so‘zidan olingan."],
+["Muz suzadi","Suv muzlaganda kengayadi, zichligi kamayadi va muz suv ustida suzadi. Shu sababli ko‘l va daryolar tubigacha muzlamaydi, ostida baliqlar yashashda davom etadi."],
+["Natriy va suv","Natriy suvga tushsa, shiddatli reaksiya boshlanadi: vodorod gazi ajraladi va natriy gidroksid hosil bo‘ladi. Shuning uchun u kerosin ostida saqlanadi."],
+["Eng ko‘p element","Vodorod koinotdagi eng ko‘p tarqalgan element, oddiy moddaning massasining taxminan 75 foizini tashkil etadi. Yulduzlar vodorodni geliyga aylantirib energiya chiqaradi."],
+["Mendeleyev bashorati","Mendeleyev 1869-yilda davriy jadvalni yaratganda hali topilmagan elementlar uchun joy qoldirdi. Keyinchalik galliy, skandiy va germaniy topildi va ularning xossalari bashoratga juda yaqin chiqdi."],
+["Temir va qon","Qondagi gemoglobin tarkibida temir bor. Temir atomi kislorod bilan bog‘lanib, uni o‘pkadan to‘qimalarga tashiydi. Temir yetishmasa, kamqonlik rivojlanadi."],
+["Havo tarkibi","Havoning taxminan 78 foizi azot, 21 foizi kislorod, qolgani argon, karbonat angidrid va boshqa gazlardir. Argon uchinchi eng ko‘p gaz hisoblanadi."],
+["Osh tuzi","Osh tuzi (NaCl) ion kristall: natriy ioni musbat, xlor ioni manfiy zaryadlangan va ular kub shaklidagi panjarada joylashgan. Tuz kristallarining kubsimon shakli shundan."],
+["Fosfor kashfiyoti","Fosforni 1669-yilda nemis alximigi Xennig Brand siydikdan ajratib oldi. Oq fosfor qorong‘ida yarqiraydi va havoda o‘z-o‘zidan alangalanishi mumkin."],
+["Volfram rekordi","Volfram barcha metallar ichida eng yuqori erish haroratiga ega: taxminan 3422 °C. Shuning uchun u cho‘g‘lanma lampalarning ipida ishlatilgan."],
+["Uglerodning boyligi","Uglerod atomlari bir-biri bilan zanjir va halqa hosil qila oladi, shu tufayli millionlab organik birikmalar mavjud. Barcha tirik organizmlar uglerod asosida qurilgan."],
+["Birinchi sun’iy element","Texnetsiy 1937-yilda sun’iy yo‘l bilan olingan birinchi element bo‘ldi. Uning barcha izotoplari radioaktiv, nomi yunoncha 'sun’iy' degan ma’noni bildiradi."],
+["Oganesson","Oganesson hozircha ma’lum eng og‘ir element (118). U laboratoriyada sintez qilingan, atomlari soniyaning kichik bo‘lagi yashaydi. Nomi rus olimi Yuriy Oganesyan sharafiga berilgan."],
+["Neon chiroqlari","Neon gazi elektr toki o‘tganda qizg‘ish-to‘q sariq nur chiqaradi. Boshqa ranglar boshqa gazlar yoki fosfor qoplamalari bilan hosil qilinadi."],
+["Bananlar radioaktivmi","Banan tarkibida kaliy bor, uning juda oz qismi radioaktiv K-40 izotopidir. Nurlanish miqdori o‘ta kichik va butunlay zararsiz."],
+["pH shkalasi","pH 0 dan 14 gacha o‘lchanadi: 7 neytral, 7 dan kam kislotali, 7 dan ko‘p ishqoriy. Limon sharbati taxminan 2, inson qoni esa taxminan 7,4 pH ga ega."],
+["Qimmat alyuminiy","XIX asr o‘rtalarida alyuminiy oltindan qimmat edi, chunki uni rudadan ajratish qiyin edi. Elektroliz usuli topilgach, narxi keskin tushdi."],
+["Ftor rekordi","Ftor barcha elementlar ichida eng elektrmanfiy, ya’ni elektronlarni eng kuchli tortadi. U juda faol, deyarli hamma narsa bilan reaksiyaga kirishadi."],
+["Eng yaxshi o‘tkazgich","Kumush elektr tokini barcha metallardan yaxshiroq o‘tkazadi. Mis ikkinchi o‘rinda va arzonligi uchun simlarda keng qo‘llanadi."],
+["Yoqut va safsar","Yoqut ham, safsar ham alyuminiy oksidi (korund) kristalidir. Rangi qo‘shimchalardan: oz miqdor xrom qizil rang beradi, temir va titan ko‘k rang beradi."],
+["Fotosintez","O‘simliklar 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ reaksiyasi orqali yorug‘lik energiyasini shakarga aylantiradi va kislorod chiqaradi. Atmosferadagi kislorodning katta qismi shu jarayon natijasi."],
+["Quyosh energiyasi","Quyoshda har soniyada millionlab tonna vodorod yadro sintezi orqali geliyga aylanadi. Chiqqan energiya Yerga yorug‘lik va issiqlik bo‘lib yetib keladi."],
+["Zang","Zang temirning kislorod va namlik bilan reaksiyasidan hosil bo‘ladi. Temirni bo‘yash, rux bilan qoplash yoki moylash uni zangdan himoya qiladi."],
+["Katalizatorlar","Katalizator reaksiyani tezlashtiradi, lekin o‘zi sarflanmaydi. Tirik organizmlarda fermentlar tabiiy katalizator vazifasini bajaradi."],
+["Avogadro soni","Bir mol moddada 6,022 × 10²³ ta zarra bo‘ladi. 18 gramm suv bir mol, ya’ni shuncha molekula degani."],
+["Quruq muz","Qattiq karbonat angidrid taxminan −78,5 °C da suyuqlikka aylanmasdan to‘g‘ridan-to‘g‘ri gazga o‘tadi, bu hodisa sublimatsiya deyiladi. Sahnada tuman hosil qilishda ishlatiladi."],
+["Suyuq azot","Suyuq azot −196 °C da qaynaydi. U oziq-ovqat va biologik namunalarni muzlatib saqlashda ishlatiladi. Teriga tegsa sovuq kuyishi mumkin, ehtiyot bo‘lish kerak."],
+["Litiy batareyalar","Litiy eng yengil metall va juda ko‘p energiya sig‘diradi. Telefon, noutbuk va elektromobillardagi batareyalar litiy-ion texnologiyasi asosida ishlaydi."],
+["Mariya Kyuri","Mariya Kyuri radioaktivlikni o‘rgandi, poloniy va radiyni kashf etdi va ikki xil fanda Nobel mukofotini oldi: fizikada (1903) va kimyoda (1911)."],
+["To‘rtinchi holat","Moddaning to‘rtinchi holati plazma: gaz yetarlicha qizdirilganda atomlardan elektronlar ajraladi. Yulduzlar, chaqmoq va neon chiroqlar ichida plazma bor."],
+["Kremniy va chiplar","Kremniy qum tarkibida ko‘p bo‘ladi. Juda toza kremniy kristallaridan kompyuter va telefon mikrosxemalari tayyorlanadi."],
+["Eng zich element","Osmiy va iridiy ma’lum eng zich elementlar qatoriga kiradi, osmiyning zichligi taxminan 22,6 g/sm³. Bir choy qoshiq osmiy bir necha yuz gramm tortadi."],
+["Sovun qanday ishlaydi","Sovun molekulasining bir uchi suvni sevadi, ikkinchi uchi yog‘ni. Shu tufayli sovun yog‘ zarralarini o‘rab oladi va suv bilan yuvib ketadi."],
+["Atom ichi bo‘sh","Atom hajmining deyarli hammasi bo‘sh fazo, yadro esa juda kichik. Agar atomni stadionga o‘xshatsak, yadro markazdagi no‘xatdek keladi."],
+["Suv molekulasi","Suv molekulasidagi H–O–H burchagi taxminan 104,5°. Burchakli shakl tufayli suv qutbli bo‘ladi va ko‘p moddani eritadi."],
+["Yod va qalqonsimon bez","Yod qalqonsimon bez gormonlari uchun zarur. Shuning uchun ko‘p mamlakatlarda osh tuziga oz miqdor yod qo‘shiladi."],
+["Ozon qatlami","Ozon (O₃) stratosferada Quyoshning xavfli ultrabinafsha nurlarining katta qismini yutadi va tirik mavjudotlarni himoya qiladi."],
+["Titan","Titan po‘latdek mustahkam, ammo ancha yengil va zanglamaydi. Samolyot, kosmik apparat va tibbiy implantlarda qo‘llanadi."],
+["Olovning kimyosi","Yonish — moddaning kislorod bilan tez reaksiyasi bo‘lib, issiqlik va yorug‘lik chiqaradi. Olov o‘chishi uchun yoqilg‘i, kislorod yoki issiqlikdan birini olib tashlash kifoya."]];
+function autoFact(e){return `${e.name} davriy jadvalning ${e.p[0]>=9?e.p[0]-3:e.p[0]}-davrida joylashgan, "${CATN[e.c]}" guruhiga kiradi. Uning yadrosida ${e.z} ta proton bor, atom massasi taxminan ${e.m}.`}
+const ALLF=FACTS.map(f=>({t:f[0],d:f[1]})).concat(EL.map(e=>({t:e.name+" ("+e.sym+")",d:autoFact(e)})));
+function showFacts(list){$("#facts").innerHTML=list.map(f=>`<div class="fact"><b>${f.t}</b><br>${f.d}</div>`).join("")}
+showFacts(ALLF);
+$("#fq").oninput=e=>{const q=e.target.value.toLowerCase();showFacts(ALLF.filter(f=>(f.t+f.d).toLowerCase().includes(q)))};
+$("#fr").onclick=()=>showFacts([ALLF[Math.floor(Math.random()*ALLF.length)]]);
+
+/* ---------- LABORATORIYA ---------- */
+const la=$("#la"),lb=$("#lb");
+EL.forEach(e=>{la.add(new Option(`${e.sym} — ${e.name}`,e.z));lb.add(new Option(`${e.sym} — ${e.name}`,e.z))});
+la.value=11;lb.value=17;
+$("#addlab").onclick=()=>{if(!cur)return;if(la.dataset.f!="1"){la.value=cur.z;la.dataset.f="1"}else{lb.value=cur.z;la.dataset.f=""}
+ $("#close").onclick();document.querySelectorAll("section").forEach((s,j)=>s.classList.toggle("on",j==3));nav.querySelectorAll("button").forEach((x,j)=>x.classList.toggle("on",j==3))};
+const VAL={H:1,Li:1,Na:1,K:1,Rb:1,Cs:1,Ag:1,Be:2,Mg:2,Ca:2,Sr:2,Ba:2,Zn:2,Cu:2,Fe:3,Al:3,F:1,Cl:1,Br:1,I:1,O:2,S:2,N:3,P:3,C:4,Si:4};
+const SUB=n=>n==1?"":String(n).replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[d]);
+function gcd(a,b){return b?gcd(b,a%b):a}
+function react(a,b){
+ if(a.z==b.z){return["H","N","O","F","Cl","Br","I"].includes(a.sym)?`${a.sym}₂ — ikki atomli molekula`:`${a.name} o‘zgarishsiz qoladi (oddiy modda)`}
+ if(a.c=="noble"||b.c=="noble")return"Inert gaz odatda reaksiyaga kirishmaydi";
+ const va=VAL[a.sym],vb=VAL[b.sym];
+ if(!va||!vb)return"Bu juftlik uchun oddiy birikma bazada yo‘q (murakkab yoki bir necha xil birikma hosil qilishi mumkin)";
+ const g=gcd(va,vb);const na=vb/g,nb=va/g;
+ return `${a.sym}${SUB(na)}${b.sym}${SUB(nb)} — taxminiy oddiy birikma`}
+const lc=$("#lc"),lx2=lc.getContext("2d");let anim=0;
+$("#go").onclick=()=>{const a=EL[la.value-1],b=EL[lb.value-1];$("#lres").textContent="";const st=performance.now();const parts=[];
+ cancelAnimationFrame(anim);
+ (function f(now){const t=Math.min((now-st)/4500,1),W=760,H=380,cx=W/2,cy=H/2;
+  const dark=document.body.classList.contains("dark");
+  lx2.fillStyle=dark?"#0b0e1a":"#f4f6fb";lx2.fillRect(0,0,W,H);
+  function orb(x,y,r,c1,c2,txt){const g=lx2.createRadialGradient(x,y,2,x,y,r*1.8);g.addColorStop(0,"#fff");g.addColorStop(.3,c1);g.addColorStop(1,c2);
+   lx2.fillStyle=g;lx2.beginPath();lx2.arc(x,y,r*1.8,0,7);lx2.fill();
+   if(txt){lx2.fillStyle="#fff";lx2.font="bold "+r+"px sans-serif";lx2.textAlign="center";lx2.textBaseline="middle";lx2.fillText(txt,x,y)}}
+  if(t<.6){const k=t/.6,r=170*(1-k*k),an=k*14;
+   orb(cx+r*Math.cos(an),cy+r*.5*Math.sin(an),26,"#ff2d3d","rgba(255,45,61,0)",a.sym);
+   orb(cx-r*Math.cos(an),cy-r*.5*Math.sin(an),26,"#2d6bff","rgba(45,107,255,0)",b.sym)}
+  else if(t<.85){const k=(t-.6)/.25,r=26+70*k,sh=(Math.random()-.5)*8*k;
+   orb(cx+sh,cy+sh,r,"#b13cff","rgba(160,32,240,0)");
+   if(parts.length<120)for(let i=0;i<4;i++)parts.push({x:cx,y:cy,a:Math.random()*6.28,s:2+Math.random()*5})}
+  else{const k=(t-.85)/.15;orb(cx,cy,96*(1-k)+20,"#b13cff","rgba(160,32,240,0)",k>.6?"✔":"")}
+  parts.forEach(p=>{p.x+=Math.cos(p.a)*p.s;p.y+=Math.sin(p.a)*p.s;lx2.fillStyle="rgba(190,90,255,.8)";lx2.fillRect(p.x,p.y,3,3)});
+  if(t<1)anim=requestAnimationFrame(f);else $("#lres").innerHTML=`${a.name} + ${b.name} → <span style="color:var(--ac)">${react(a,b)}</span>`})(st)};
+
+/* ---------- TEST ---------- */
+const Q=[
+["Suvning kimyoviy formulasi qaysi?",["H₂O","CO₂","NaCl","O₂"],0,2],
+["Davriy jadvalda nechta element ma’lum?",["92","108","118","126"],2,2],
+["Oltinning kimyoviy belgisi qaysi?",["Ag","Au","Gd","Go"],1,2],
+["Eng yengil element qaysi?",["Geliy","Litiy","Vodorod","Kislorod"],2,2],
+["Natriy va xlor birikib nima hosil qiladi?",["NaCl","Na₂Cl","NaO","HCl"],0,2],
+["Atom yadrosida zaryadsiz zarra qaysi?",["Proton","Elektron","Neytron","Ion"],2,2],
+["pH = 7 qanday muhitni bildiradi?",["Kislotali","Neytral","Ishqoriy","Tuzli"],1,2],
+["Fotosintez jarayonida qaysi gaz ajraladi?",["Azot","Vodorod","Karbonat angidrid","Kislorod"],3,2],
+["Avogadro soni nimaga teng?",["6,022×10²³","3,14×10⁸","9,8×10⁵","1,6×10⁻¹⁹"],0,3],
+["Eng elektrmanfiy element qaysi?",["Kislorod","Xlor","Ftor","Azot"],2,3],
+["Metan formulasi va shakli to‘g‘ri berilgan javob qaysi?",["CH₄, tetraedr","CH₃, tekis","C₂H₄, chiziqli","CH₄, burchakli"],0,3],
+["Davriy qonunni kim yaratgan?",["Nyuton","Mendeleyev","Bor","Lavuazye"],1,3],
+["Inert gazlar davriy jadvalning nechanchi guruhida?",["1","7","17","18"],3,3],
+["Ion bog‘lanish odatda qaysi elementlar orasida hosil bo‘ladi?",["Ikki nometall","Metall va nometall","Ikki inert gaz","Faqat metallar"],1,3],
+["Xona haroratida suyuq bo‘lgan metall qaysi?",["Simob","Qo‘rg‘oshin","Mis","Rux"],0,3],
+["Katalizator nima?",["Reaksiyani tezlashtiruvchi va o‘zi sarflanmaydigan modda","Reaksiya mahsuloti","Eritma","Faqat gaz"],0,3]];
+$("#quiz").innerHTML=Q.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b> <small>(${q[3]} ball)</small>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")+`<button class="primary" id="chk">Natijani ko‘rish</button><div id="res"></div>`;
+$("#chk").onclick=()=>{let s=0;Q.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value==q[2])s+=q[3]});
+ const m=s>=36?"Ajoyib! 🏆":s>=26?"Yaxshi! 👍":s>=16?"Yomon emas, yana urinib ko‘ring":"
